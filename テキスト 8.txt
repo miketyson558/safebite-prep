@@ -1,0 +1,78 @@
+
+package com.safebite.prep.data
+
+import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+private val Context.dataStore by preferencesDataStore(name = "safebite_prefs")
+
+data class UserPrefsState(
+    val answeredCount: Int = 0,
+    val correctCount: Int = 0,
+    val weakQuestionIds: Set<String> = emptySet(),
+    val darkMode: Boolean = false,
+    val useCelsius: Boolean = false,
+    val languageCode: String = "en",
+    val completedSessions: Int = 0
+)
+
+class UserPrefsManager(private val context: Context) {
+    private object Keys {
+        val ANSWERED = intPreferencesKey("answered_count")
+        val CORRECT = intPreferencesKey("correct_count")
+        val WEAK_IDS = stringSetPreferencesKey("weak_question_ids")
+        val DARK_MODE = booleanPreferencesKey("dark_mode")
+        val USE_CELSIUS = booleanPreferencesKey("use_celsius")
+        val LANG_CODE = stringPreferencesKey("language_code")
+        val SESSIONS = intPreferencesKey("completed_sessions")
+    }
+
+    val stateFlow: Flow<UserPrefsState> = context.dataStore.data.map { prefs ->
+        UserPrefsState(
+            answeredCount = prefs[Keys.ANSWERED] ?: 0,
+            correctCount = prefs[Keys.CORRECT] ?: 0,
+            weakQuestionIds = prefs[Keys.WEAK_IDS] ?: emptySet(),
+            darkMode = prefs[Keys.DARK_MODE] ?: false,
+            useCelsius = prefs[Keys.USE_CELSIUS] ?: false,
+            languageCode = prefs[Keys.LANG_CODE] ?: "en",
+            completedSessions = prefs[Keys.SESSIONS] ?: 0
+        )
+    }
+
+    suspend fun recordAnswer(questionId: String, isCorrect: Boolean) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.ANSWERED] = (prefs[Keys.ANSWERED] ?: 0) + 1
+            if (isCorrect) {
+                prefs[Keys.CORRECT] = (prefs[Keys.CORRECT] ?: 0) + 1
+                prefs[Keys.WEAK_IDS] = (prefs[Keys.WEAK_IDS] ?: emptySet()) - questionId
+            } else {
+                prefs[Keys.WEAK_IDS] = (prefs[Keys.WEAK_IDS] ?: emptySet()) + questionId
+            }
+        }
+    }
+
+    suspend fun incrementSession() {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.SESSIONS] = (prefs[Keys.SESSIONS] ?: 0) + 1
+        }
+    }
+
+    suspend fun setLanguage(code: String) {
+        context.dataStore.edit { it[Keys.LANG_CODE] = code }
+    }
+
+    suspend fun setDarkMode(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.DARK_MODE] = enabled }
+    }
+
+    suspend fun setUseCelsius(celsius: Boolean) {
+        context.dataStore.edit { it[Keys.USE_CELSIUS] = celsius }
+    }
+}

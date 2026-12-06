@@ -1,0 +1,24 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SafeBite Prep</string>
+    <string name="app_subtitle">Práctica de Seguridad Alimentaria</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_guide">Temperaturas</string>
+    <string name="nav_share">Compartir</string>
+    <string name="readiness_label">Preparación para el Examen</string>
+    <string name="mode_quick">Práctica Rápida (5)</string>
+    <string name="mode_mock">Simulacro (10 Preg.)</string>
+    <string name="mode_review">Repasar Errores</string>
+    <string name="start_session">Comenzar</string>
+    <string name="next_question">Siguiente</string>
+    <string name="finish_session">Ver Resultados</string>
+    <string name="share_score_image">Compartir Puntuación</string>
+    <string name="share_app_link">Compartir Enlace</string>
+    <string name="qr_dev_notice">QR de prueba (URL de Google Play)</string>
+    <string name="temp_danger_zone">Zona de Peligro: 41°F–135°F (5°C–57°C)</string>
+    <string name="temp_poultry">Aves / Rellenos / Recalentar: 165°F (74°C)</string>
+    <string name="temp_ground">Carne Molida: 155°F (68°C)</string>
+    <string name="temp_fish_beef">Res / Cerdo / Mariscos: 145°F (63°C)</string>
+    <string name="ad_placeholder">Espacio Banner AdMob (Modo Prueba)</string>
+</resources>

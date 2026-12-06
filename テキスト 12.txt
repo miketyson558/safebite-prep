@@ -1,0 +1,16 @@
+
+# SafeBite Prep (miketyson558/safebite-prep)
+
+Food Safety & Handler practice app built with Kotlin and Jetpack Compose (Target SDK 35).
+
+## Build & Artifacts (GitHub Actions)
+Push to `main` or `develop` triggers `.github/workflows/android-build.yml`:
+- Runs JUnit unit tests (`./gradlew testDebugUnitTest`)
+- Builds debug APK (`app/build/outputs/apk/debug/app-debug.apk`)
+- Builds release AAB (`app/build/outputs/bundle/release/app-release.aab`)
+
+## Release & Play Console Checklist for Publisher
+1. **Signing**: Sign the release AAB using a private keystore stored securely outside Git (never commit keystores or passwords).
+2. **AdMob Production IDs**: Replace Google test IDs in `app/build.gradle.kts` and `AndroidManifest.xml` with live AdMob App ID and Ad Unit IDs before release.
+3. **Store URL & QR**: Update `ShareQrHelper.DEV_STORE_URL` with the live Google Play listing URL after publishing.
+4. **Compliance & Data Safety**: Independent study app (not affiliated with ServSafe or FDA). Declare AdMob ad/network usage in Play Console Data Safety, publish a Privacy Policy URL, and complete Content Rating & Target Audience declarations.

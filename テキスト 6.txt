@@ -1,0 +1,24 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">食品衛生・フードセーフティ対策</string>
+    <string name="app_subtitle">米国FDA・飲食店衛生管理 練習問題＆早見表</string>
+    <string name="nav_home">ホーム</string>
+    <string name="nav_guide">温度早見表</string>
+    <string name="nav_share">共有・QR</string>
+    <string name="readiness_label">合格到達度</string>
+    <string name="mode_quick">クイック5問練習</string>
+    <string name="mode_mock">模擬テスト（10問）</string>
+    <string name="mode_review">苦手問題だけ復習</string>
+    <string name="start_session">開始する</string>
+    <string name="next_question">次の問題へ</string>
+    <string name="finish_session">結果を見る</string>
+    <string name="share_score_image">スコア画像をシェア</string>
+    <string name="share_app_link">アプリURLをシェア</string>
+    <string name="qr_dev_notice">開発用QR表示（公開後に正式Play URLへ切替）</string>
+    <string name="temp_danger_zone">危険温度帯：41°F〜135°F（5℃〜57℃）</string>
+    <string name="temp_poultry">鶏肉・詰め物・再加熱：165°F（74℃）</string>
+    <string name="temp_ground">ひき肉：155°F（68℃）</string>
+    <string name="temp_fish_beef">牛肉・豚肉・魚介類：145°F（63℃）</string>
+    <string name="ad_placeholder">AdMob バナー枠（テスト表示）</string>
+</resources>

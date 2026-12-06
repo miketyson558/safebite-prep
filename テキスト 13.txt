@@ -1,0 +1,23 @@
+
+from pathlib import Path
+import re
+
+SOURCE_FILE = Path("SafeBitePrep_all_files.txt")
+OUTPUT_DIR = Path("SafeBitePrep_extracted")
+
+text = SOURCE_FILE.read_text(encoding="utf-8")
+pattern = re.compile(r"^--- FILE: (.+?) ---\r?\n(.*?)(?=^--- FILE: |\Z)", re.MULTILINE | re.DOTALL)
+
+matches = list(pattern.finditer(text))
+if not matches:
+    raise RuntimeError("ファイル区切り（--- FILE: ... ---）が見つかりませんでした。")
+
+for m in matches:
+    rel_path = m.group(1).strip()
+    content = m.group(2)
+    out_path = OUTPUT_DIR / rel_path
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(content, encoding="utf-8")
+    print(f"Created: {out_path}")
+
+print(f"\n完了: {len(matches)} ファイルを '{OUTPUT_DIR}' に出力しました。")

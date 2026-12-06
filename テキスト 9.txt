@@ -1,0 +1,121 @@
+
+package com.safebite.prep.data
+
+data class LocalizedText(
+    val en: String,
+    val ja: String,
+    val es: String
+) {
+    fun byLang(lang: String): String = when (lang) {
+        "ja" -> ja
+        "es" -> es
+        else -> en
+    }
+}
+
+data class QuizQuestion(
+    val id: String,
+    val category: LocalizedText,
+    val prompt: LocalizedText,
+    val options: List<LocalizedText>,
+    val correctIndex: Int,
+    val explanation: LocalizedText
+)
+
+object QuestionRepository {
+    val questions: List<QuizQuestion> = listOf(
+        QuizQuestion(
+            id = "q1",
+            category = LocalizedText("Temperature Control", "温度管理", "Control de Temperatura"),
+            prompt = LocalizedText(
+                "What is the minimum internal cooking temperature for poultry and stuffed meats?",
+                "鶏肉や詰め物をした肉の最低内部加熱温度は何度ですか？",
+                "¿Cuál es la temperatura interna mínima de cocción para aves y carnes rellenas?"
+            ),
+            options = listOf(
+                LocalizedText("145°F (63°C)", "145°F（63℃）", "145°F (63°C)"),
+                LocalizedText("155°F (68°C)", "155°F（68℃）", "155°F (68°C)"),
+                LocalizedText("165°F (74°C)", "165°F（74℃）", "165°F (74°C)"),
+                LocalizedText("135°F (57°C)", "135°F（57℃）", "135°F (57°C)")
+            ),
+            correctIndex = 2,
+            explanation = LocalizedText(
+                "Poultry, stuffed meats, and reheated TCS foods must reach 165°F (74°C) for 15 seconds.",
+                "鶏肉・詰め物・再加熱する食材は、165°F（74℃）以上で15秒以上加熱する必要があります。",
+                "Las aves, carnes rellenas y alimentos recalentados deben alcanzar 165°F (74°C) por 15 segundos."
+            )
+        ),
+        QuizQuestion(
+            id = "q2",
+            category = LocalizedText("Personal Hygiene", "個人衛生・手洗い", "Higiene Personal"),
+            prompt = LocalizedText(
+                "What is the minimum total time required for a proper handwashing process?",
+                "適切な手洗い工程に必要な最低合計時間はどれくらいですか？",
+                "¿Cuál es el tiempo total mínimo para lavarse las manos correctamente?"
+            ),
+            options = listOf(
+                LocalizedText("10 seconds", "10秒", "10 segundos"),
+                LocalizedText("20 seconds (10–15s scrub)", "20秒（こすり洗い10〜15秒）", "20 segundos (10–15s frotando)"),
+                LocalizedText("5 seconds", "5秒", "5 segundos"),
+                LocalizedText("45 seconds", "45秒", "45 segundos")
+            ),
+            correctIndex = 1,
+            explanation = LocalizedText(
+                "Scrub hands and arms for at least 10–15 seconds, making the full wash process about 20 seconds.",
+                "石けんで10〜15秒こすり洗いし、すすぎ・乾燥を含め約20秒かけて丁寧に洗います。",
+                "Frote manos y brazos durante al menos 10–15 segundos, completando unos 20 segundos en total."
+            )
+        ),
+        QuizQuestion(
+            id = "q3",
+            category = LocalizedText("Cross-Contamination", "交差汚染・冷蔵保管", "Contaminación Cruzada"),
+            prompt = LocalizedText(
+                "In a walk-in cooler, which item must be stored on the BOTTOM shelf?",
+                "冷蔵庫（ウォークインクーラー）で、一番下の棚に保管すべきものはどれですか？",
+                "En el refrigerador, ¿qué alimento debe guardarse en el estante INFERIOR?"
+            ),
+            options = listOf(
+                LocalizedText("Ready-to-eat salads", "そのまま食べるサラダ", "Ensaladas listas para comer"),
+                LocalizedText("Whole beef cuts", "牛肉の塊", "Cortes enteros de res"),
+                LocalizedText("Raw poultry", "生の鶏肉", "Pollo crudo"),
+                LocalizedText("Dairy & eggs", "乳製品・卵", "Lácteos y huevos")
+            ),
+            correctIndex = 2,
+            explanation = LocalizedText(
+                "Store items by minimum cooking temperature from top to bottom; raw poultry (165°F) goes lowest.",
+                "加熱温度が高い（菌を死滅させる温度が高い）食材ほど下の棚に置き、生鶏肉は最下段にします。",
+                "Ordene de arriba hacia abajo según la temperatura de cocción; el pollo crudo (165°F) va abajo."
+            )
+        ),
+        QuizQuestion(
+            id = "q4",
+            category = LocalizedText("Allergens", "アレルゲン管理", "Alérgenos"),
+            prompt = LocalizedText(
+                "Which of the following is one of the FDA Major Food Allergens?",
+                "次のうち、米国FDAが定める主要食品アレルゲンに含まれるものはどれですか？",
+                "¿Cuál de los siguientes es uno de los principales alérgenos alimentarios según la FDA?"
+            ),
+            options = listOf(
+                LocalizedText("Sesame", "ごま（Sesame）", "Ajonjolí / Sésamo"),
+                LocalizedText("Rice", "白米", "Arroz"),
+                LocalizedText("Banana", "バナナ", "Plátano"),
+                LocalizedText("Carrot", "にんじん", "Zanahoria")
+            ),
+            correctIndex = 0,
+            explanation = LocalizedText(
+                "Sesame is recognized as a major food allergen in the US alongside milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, and soybeans.",
+                "米国ではごま（Sesame）も主要9大アレルゲンに含まれます（乳・卵・魚・甲殻類・木の実・ピーナッツ・小麦・大豆・ごま）。",
+                "El sésamo es uno de los 9 alérgenos principales en EE. UU., junto con leche, huevo, pescado, mariscos, nueces, cacahuate, trigo y soya."
+            )
+        )
+    )
+
+    fun formatTemp(fahrenheit: Int, useCelsius: Boolean): String {
+        return if (!useCelsius) {
+            "$fahrenheit°F"
+        } else {
+            val c = Math.round((fahrenheit - 32) * 5.0 / 9.0).toInt()
+            "$c℃"
+        }
+    }
+}

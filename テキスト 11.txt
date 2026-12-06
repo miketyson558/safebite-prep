@@ -1,0 +1,25 @@
+
+package com.safebite.prep
+
+import com.safebite.prep.data.QuestionRepository
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class QuizLogicTest {
+    @Test
+    fun repositoryContainsQuestionsAndValidOptions() {
+        assertTrue(QuestionRepository.questions.isNotEmpty())
+        QuestionRepository.questions.forEach { q ->
+            assertTrue(q.options.size >= 2)
+            assertTrue(q.correctIndex in q.options.indices)
+        }
+    }
+
+    @Test
+    fun temperatureConversionWorksProperly() {
+        assertEquals("165°F", QuestionRepository.formatTemp(165, useCelsius = false))
+        assertEquals("74℃", QuestionRepository.formatTemp(165, useCelsius = true))
+        assertEquals("63℃", QuestionRepository.formatTemp(145, useCelsius = true))
+    }
+}
